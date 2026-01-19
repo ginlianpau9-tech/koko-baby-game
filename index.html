@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>KOKO 💕 baby</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#1f1c2c,#928dab);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  margin:0;
+}
+.box {
+  background:#111;
+  color:white;
+  padding:26px;
+  border-radius:20px;
+  width:350px;
+  text-align:center;
+  box-shadow:0 15px 35px rgba(0,0,0,.6);
+}
+input, button {
+  padding:12px;
+  width:100%;
+  margin-top:12px;
+  border-radius:14px;
+  border:none;
+  font-size:16px;
+}
+button { font-weight:bold; cursor:pointer; }
+.yes { background:#ff4d6d; color:white; }
+.no { background:#444; color:white; }
+.next { background:#6c63ff; color:white; }
+#game { display:none; }
+.question { font-size:20px; margin:20px 0; line-height:1.5; }
+.footer { margin-top:14px; font-size:13px; color:#aaa; }
+</style>
+</head>
+<body>
+
+<audio id="bgm" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_8b6d0c3c4a.mp3">
+</audio>
+
+<div class="box" id="lock">
+  <h2>🔐 KOKO 💕 baby</h2>
+  <p>Yes / No Couple Game</p>
+  <input type="password" id="pass" placeholder="Enter Password">
+  <button class="yes" onclick="unlock()">Unlock ❤️</button>
+</div>
+
+<div class="box" id="game">
+  <h2>💑 KOKO 💕 baby</h2>
+  <div class="question" id="q"></div>
+
+  <button class="yes" onclick="answer('Yes ❤️')">Yes ❤️</button>
+  <button class="no" onclick="answer('No 💔')">No 💔</button>
+  <button class="next" onclick="nextQ()">Next ➡️</button>
+
+  <div class="footer">Just for KOKO & baby</div>
+</div>
+
+<script>
+const PASSWORD = "2262025";
+const music = document.getElementById("bgm");
+
+const questions = [
+  "baby က KOKO ကို တကယ်ချစ်လား?",
+  "ဒီနေ့ KOKO ကို ပိုလွမ်းနေလား?",
+  "KOKO နဲ့ အနာဂတ်ကို စိတ်ကူးယဉ်ဖူးလား?",
+  "baby က jealous ဖြစ်တတ်လား?",
+  "KOKO နဲ့ date သွားချင်လား?",
+  "KOKO မရှိရင် လွမ်းမလား?",
+  "ဒီည KOKO ကို ဖက်ချင်လား?",
+  "KOKO ကို အမြဲယုံကြည်လား?",
+  "KOKO နဲ့ အမြဲအတူရှိချင်လား?",
+  "baby ရဲ့ အရေးကြီးဆုံးလူက KOKO လား?",
+  "KOKO အတွက် အရာတစ်ခု စွန့်လွှတ်နိုင်လား?",
+  "KOKO ကို အိပ်မက်ထဲတောင် တွေ့ဖူးလား?",
+  "ဒီ game ဆော့ရတာ ပျော်လား?"
+];
+
+let index = 0;
+
+function unlock(){
+  if(document.getElementById("pass").value === PASSWORD){
+    document.getElementById("lock").style.display="none";
+    document.getElementById("game").style.display="block";
+    document.getElementById("q").innerText = questions[index];
+    music.play();
+  } else {
+    alert("Password မှားနေပါတယ် 😅");
+  }
+}
+
+function answer(a){
+  alert(a + " ဖြေခဲ့ပါတယ် 💕");
+}
+
+function nextQ(){
+  index = (index + 1) % questions.length;
+  document.getElementById("q").innerText = questions[index];
+}
+</script>
+
+</body>
+</html>
